@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niligawan nyako</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d81b60;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #d81b60, #ff4081);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(216, 27, 96, 0.3);
+        }
+
+        .image-container {
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            transition: filter 2s ease, box-shadow 2s ease;
+        }
+
+        .glow-effect {
+            filter: hue-rotate(20deg) saturate(1.5) brightness(1.1);
+            box-shadow: 0 0 30px rgba(255, 64, 129, 0.7);
+        }
+
+        .result-text {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff5f5;
+            border-radius: 15px;
+            border-left: 5px solid #d81b60;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .result-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-text {
+            font-size: 24px;
+            color: #d81b60;
+            margin-bottom: 30px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Niligawan nyako Challenge</h1>
+        
+        <p class="welcome-text">Welcome sa aking website!</p>
+        
+        <div class="input-group">
+            <label for="myName">Iyong Pangalan:</label>
+            <input type="text" id="myName" placeholder="Type your name here...">
+        </div>
+        
+        <div class="input-group">
+            <label for="courtName">Pangalan ng Nanliligaw:</label>
+            <input type="text" id="courtName" placeholder="Type the suitor's name here...">
+        </div>
+        
+        <button class="btn" onclick="processInput()">OO, Mahal Kita!</button>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/couple123/400/300.jpg" alt="Couple Image" id="coupleImage">
+        </div>
+        
+        <div class="result-text" id="resultText"></div>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                synth.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        function processInput() {
+            const myName = document.getElementById('myName').value.trim();
+            const courtName = document.getElementById('courtName').value.trim();
+            
+            if (!myName || !courtName) {
+                alert("Please fill both names!");
+                return;
+            }
+
+            // Show result text
+            const resultText = document.getElementById('resultText');
+            const message = `Oo, Mahal Din Kita ${myName} kahit may iba ka na. Ito'y ang pangalan ng nanliligaw mo: ${courtName}.`;
+            resultText.textContent = message;
+            resultText.classList.add('show');
+
+            // Apply glow effect to image
+            const image = document.getElementById('coupleImage');
+            image.classList.add('glow-effect');
+            
+            setTimeout(() => {
+                image.classList.remove('glow-effect');
+            }, 2000);
+
+            // Speak the result
+            speak(message);
+
+            // Clear inputs after processing
+            document.getElementById('myName').value = '';
+            document.getElementById('courtName').value = '';
+        }
+
+        // Add placeholder text speaking functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const myNameInput = document.getElementById('myName');
+            const courtNameInput = document.getElementById('courtName');
+            
+            myNameInput.placeholder = "Type your name here...";
+            courtNameInput.placeholder = "Type the suitor's name here...";
+            
+            // Optional: Add focus events for additional feedback
+            myNameInput.addEventListener('focus', () => {
+                speak("I-type mo iyong pangalan mo dito.");
+            });
+            
+            courtNameInput.addEventListener('focus', () => {
+                speak("I-type mo ang pangalan ng nanliligaw mo dito.");
+            });
+        });
+    </script>
+</body>
+</html>
